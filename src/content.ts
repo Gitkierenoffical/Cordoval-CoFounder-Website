@@ -16,6 +16,7 @@ export const cofounderSeo: PageMeta = {
     "Cordoval Co-Founder is a free, open-source desktop app for Windows and Linux. Nine AI agents turn a business idea into validation, research, financials, a roadmap, marketing, documents and a website. Your data stays on your machine.",
   canonical: `${COFOUNDER_ORIGIN}/`,
   image: `${COFOUNDER_ORIGIN}/cofounder/overview.png`,
+  imageAlt: "Cordoval Co-Founder overview of a sample workspace",
   siteName: "Cordoval Co-Founder",
 };
 
@@ -43,11 +44,12 @@ export function installerUrl(file: string): string {
 
 export const hero = {
   eyebrow: "Cordoval Co-Founder",
-  titleLead: "An AI co-founder",
-  titleAccent: "that ships the work.",
+  titleLead: "A desktop co-founder",
+  titleAccent: "for a business idea.",
   summary:
     "A free, open-source desktop app for Windows and Linux. Describe a business idea. Nine AI agents produce validation, a lean canvas, research, financials, a roadmap, marketing, documents and a website.",
   local: "It is a Tauri app, and it runs on your computer. Chat with the CEO agent, then export the work to Markdown, DOCX or ZIP.",
+  trust: "Built by Kieren Day. Cordoval is an independent software brand in the UK.",
   facts: ["Free and open source", "Windows and Linux", "Local-first", "MIT licence"],
   windows: "Download for Windows",
   linux: "Download for Linux",
@@ -159,6 +161,20 @@ export const privacy = {
   none: "No account. No telemetry.",
   linux:
     "On Linux, the keychain needs a Secret Service provider such as GNOME Keyring or KWallet. Most desktops already have one.",
+  points: [
+    {
+      title: "Stored on your computer",
+      body: "Each workspace lives in a SQLite database on the machine where you run the app.",
+    },
+    {
+      title: "Keys stay in the keychain",
+      body: "API keys are kept in the operating system keychain, not in the workspace database.",
+    },
+    {
+      title: "You approve every write",
+      body: "The Builder can write website files, and those files are saved only after you approve them.",
+    },
+  ],
 } as const;
 
 export const downloads = {
@@ -306,7 +322,8 @@ export const models = {
 
 export const faq = {
   id: "faq",
-  title: "FAQ",
+  eyebrow: "Questions",
+  title: "Straight answers.",
   items: [
     {
       question: "What is Cordoval Co-Founder?",
@@ -378,28 +395,43 @@ export const licence = {
   contactLabel: "Contact",
 } as const;
 
+export const about = {
+  id: "about",
+  eyebrow: "Who is behind it",
+  title: "Built by Kieren Day.",
+  body: "Cordoval is an independent software brand in the UK. Cordoval Co-Founder is one of its products: a free, open-source desktop app for Windows and Linux.",
+  contact: "The only public contact is",
+} as const;
+
 /** Links to the other Cordoval sites. Legal pages live on the brand host. */
 export const sites = {
-  brand: "https://cordoval.co.uk/",
-  products: "https://cordoval.co.uk/#products",
-  whatWeDo: "https://cordoval.co.uk/#what-we-do",
-  howWeWork: "https://cordoval.co.uk/#how-we-work",
-  workWithUs: "https://cordoval.co.uk/#work-with-us",
+  brand: "https://www.cordoval.co.uk/",
+  products: "https://www.cordoval.co.uk/#products",
+  whatWeDo: "https://www.cordoval.co.uk/#what-we-do",
+  howWeWork: "https://www.cordoval.co.uk/#how-we-work",
+  workWithUs: "https://www.cordoval.co.uk/#work-with-us",
+  cofounder: "https://cofounder.cordoval.co.uk/",
   code: "https://code.cordoval.co.uk/",
-  media: "https://media.cordoval.co.uk",
-  labs: "https://labs.cordoval.co.uk",
+  media: "https://media.cordoval.co.uk/",
+  labs: "https://labs.cordoval.co.uk/",
+  book: "https://book.cordoval.co.uk/",
   privacy: "https://www.cordoval.co.uk/privacy",
   terms: "https://www.cordoval.co.uk/terms",
 } as const;
 
 export const footer = {
-  line: "Cordoval, an independent AI brand by Kieren Day.",
+  line: "Cordoval, an independent software brand by Kieren Day.",
+  copyright: "Copyright 2026 Cordoval.",
   contactLabel: "Contact",
   email: contactEmail,
+  brandLabel: "Cordoval",
+  bookLabel: "Free book",
   mediaLabel: "Cordoval Media",
   labsLabel: "Cordoval Labs",
   cofounderLabel: "Cordoval Co-Founder",
   codeLabel: "Cordoval Code",
   privacyLabel: "Privacy",
   termsLabel: "Terms",
+  sitesLabel: "Cordoval sites",
+  legalLabel: "Legal",
 } as const;

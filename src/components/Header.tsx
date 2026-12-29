@@ -10,7 +10,7 @@ const nav = [
   { href: sites.products, label: "Products" },
   { href: sites.media, label: "Media" },
   { href: sites.labs, label: "Labs" },
-  { href: "/", label: "Co-Founder" },
+  { href: "/", label: "Co-Founder", current: true },
   { href: sites.code, label: "Code" },
   { href: sites.workWithUs, label: "Work with us" },
 ] as const;

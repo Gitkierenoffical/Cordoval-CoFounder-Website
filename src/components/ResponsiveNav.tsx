@@ -6,6 +6,7 @@ const inverseLinkClass =
 type NavItem = {
   href: string;
   label: string;
+  current?: boolean;
 };
 
 type ResponsiveNavProps = {
@@ -31,7 +32,12 @@ export default function ResponsiveNav({ items, action }: ResponsiveNavProps) {
     <>
       <nav className="hidden min-[1100px]:flex items-center gap-1 text-sm font-semibold text-white/90" aria-label="Primary">
         {items.map((item) => (
-          <a key={item.href} className={linkClass} href={item.href}>
+          <a
+            key={item.href}
+            className={`${linkClass}${item.current ? " bg-white/10 text-white" : ""}`}
+            href={item.href}
+            aria-current={item.current ? "page" : undefined}
+          >
             {item.label}
           </a>
         ))}
@@ -51,7 +57,12 @@ export default function ResponsiveNav({ items, action }: ResponsiveNavProps) {
           <ul className="flex flex-col gap-1 text-base font-semibold text-white">
             {items.map((item) => (
               <li key={item.href}>
-                <a className={`${linkClass} block`} href={item.href} onClick={() => setOpen(false)}>
+                <a
+                  className={`${linkClass} block min-h-11${item.current ? " bg-white/10 text-white" : ""}`}
+                  href={item.href}
+                  aria-current={item.current ? "page" : undefined}
+                  onClick={() => setOpen(false)}
+                >
                   {item.label}
                 </a>
               </li>

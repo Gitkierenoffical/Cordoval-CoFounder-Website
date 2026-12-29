@@ -21,6 +21,10 @@ function seoPlugin(): Plugin {
         url: cofounderSeo.canonical,
         image: cofounderSeo.image,
         description: cofounderSeo.description,
+        author: { "@type": "Person", name: "Kieren Day" },
+        publisher: { "@type": "Brand", name: "Cordoval" },
+        license: "https://github.com/Gitkierenoffical/Cordoval-Co-Founder/blob/main/LICENSE",
+        offers: { "@type": "Offer", price: "0", priceCurrency: "GBP" },
       },
       {
         "@type": "FAQPage",
