@@ -16,7 +16,7 @@ export function CommandLine({ command, note }: { command: string; note?: string 
   return (
     <div className="mt-3 min-w-0">
       {note ? <p className="mb-2 text-sm leading-relaxed text-[#1C2E5A]">{note}</p> : null}
-      <pre className="max-w-full overflow-x-auto rounded-xl bg-[#07111F] px-4 py-3 font-mono text-sm leading-6 text-[#E7EEFF]">
+      <pre className="max-w-full overflow-x-auto whitespace-pre-wrap break-all rounded-xl bg-[#07111F] px-4 py-3 font-mono text-sm leading-6 text-[#E7EEFF] sm:whitespace-pre sm:break-normal">
         <code>{command}</code>
       </pre>
       <button

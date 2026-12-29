@@ -39,7 +39,7 @@ const textLinkClass =
 function scrollToSection(id: string) {
   const target = document.getElementById(id);
   if (!target) return;
-  const top = target.getBoundingClientRect().top + window.scrollY - 104;
+  const top = target.getBoundingClientRect().top + window.scrollY - 76;
   window.scrollTo({ top: Math.max(0, top), behavior: "instant" });
   history.replaceState(null, "", `#${id}`);
 }
@@ -104,27 +104,27 @@ function Hero({ paused, onTogglePause }: { paused: boolean; onTogglePause: () =>
     <section className="relative overflow-hidden bg-[#071433] text-white" aria-labelledby="cofounder-hero-title">
       <div className="brand-hero-fx pointer-events-none absolute inset-0" aria-hidden="true" />
       <div className="brand-hero-wash pointer-events-none absolute inset-0" aria-hidden="true" />
-      <div className="relative z-10 mx-auto grid min-w-0 max-w-7xl items-center gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-[1.05fr_0.95fr] lg:py-20">
+      <div className="relative z-10 mx-auto grid min-w-0 max-w-7xl items-center gap-8 px-4 py-10 sm:gap-10 sm:px-6 sm:py-16 lg:grid-cols-[1.05fr_0.95fr] lg:py-20">
         <div className="min-w-0">
           <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#9EBEFF]">{hero.eyebrow}</p>
           <h1
             id="cofounder-hero-title"
-            className="mt-4 max-w-full text-[clamp(2.35rem,6.4vw,4.6rem)] font-extrabold leading-[0.95] tracking-tight"
+            className="mt-3 max-w-full text-[clamp(2.05rem,6.4vw,4.6rem)] font-extrabold leading-[0.95] tracking-tight sm:mt-4"
           >
             {hero.titleLead}
             <span className="brand-outline mt-1 block">{hero.titleAccent}</span>
           </h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-[#E7EEFF] sm:text-xl">{hero.summary}</p>
-          <p className="mt-4 max-w-xl text-lg leading-relaxed text-[#E7EEFF]">{hero.local}</p>
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-[#E7EEFF] sm:mt-6 sm:text-xl">{hero.summary}</p>
+          <p className="mt-4 hidden max-w-xl text-lg leading-relaxed text-[#E7EEFF] sm:block">{hero.local}</p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-[#C9D8FF]">{hero.trust}</p>
-          <ul className="mt-6 flex flex-wrap gap-2">
+          <ul className="mt-5 flex flex-wrap gap-2 sm:mt-6">
             {hero.facts.map((fact) => (
               <li key={fact} className="rounded-full bg-white px-3 py-1.5 text-sm font-semibold text-[#0B1B4A]">
                 {fact}
               </li>
             ))}
           </ul>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <div className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap">
             <a
               className={`${buttonClass} bg-white text-[#0A5CFF] hover:bg-[#E8F0FF] focus-visible:outline-white`}
               href={installerUrl(installerFiles.exe)}
@@ -173,8 +173,9 @@ function Hero({ paused, onTogglePause }: { paused: boolean; onTogglePause: () =>
               alt={heroShot.alt}
               width={heroShot.width}
               height={heroShot.height}
-              className="h-auto w-full"
-              decoding="async"
+              className="h-auto w-full bg-[#0B1B4A]"
+              decoding="sync"
+              loading="eager"
               fetchPriority="high"
             />
             <figcaption className="px-4 py-3 text-sm font-semibold text-[#E7EEFF]">{heroShot.caption}</figcaption>
@@ -228,7 +229,7 @@ function ShotGallery() {
 
 function AgentGrid() {
   return (
-    <section id={agents.id} aria-labelledby="agents-title" className="scroll-mt-28 bg-[#F4F0FF]">
+    <section id={agents.id} aria-labelledby="agents-title" className="scroll-mt-24 bg-[#F4F0FF]">
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20">
         <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#0A5CFF]">{agents.eyebrow}</p>
         <h2 id="agents-title" className="section-title mt-3">
@@ -251,7 +252,7 @@ function AgentGrid() {
 
 function Privacy() {
   return (
-    <section id={privacy.id} aria-labelledby="privacy-title" className="scroll-mt-28 bg-[#0A5CFF] text-white">
+    <section id={privacy.id} aria-labelledby="privacy-title" className="scroll-mt-24 bg-[#0A5CFF] text-white">
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20">
         <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#E7EEFF]">{privacy.eyebrow}</p>
         <h2 id="privacy-title" className="section-title mt-3">
@@ -275,7 +276,7 @@ function Privacy() {
 
 function Downloads() {
   return (
-    <section id={downloads.id} aria-labelledby="download-title" className="scroll-mt-28 bg-white">
+    <section id={downloads.id} aria-labelledby="download-title" className="scroll-mt-24 bg-white">
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20">
         <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#0A5CFF]">{downloads.eyebrow}</p>
         <h2 id="download-title" className="section-title mt-3">
@@ -291,7 +292,7 @@ function Downloads() {
               >
                 <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#0A5CFF]">{item.platform}</p>
                 <p className="mt-3 text-2xl font-extrabold tracking-tight sm:text-3xl">{item.label}</p>
-                <p className="mt-3 break-all font-mono text-sm leading-relaxed text-[#1C2E5A]">{item.file}</p>
+                <p className="mt-3 hidden break-all font-mono text-sm leading-relaxed text-[#1C2E5A] sm:block">{item.file}</p>
                 <span className="mt-6 inline-flex min-h-11 w-fit items-center rounded-full bg-[#0A5CFF] px-5 text-sm font-semibold text-white">
                   Download
                 </span>
@@ -325,7 +326,7 @@ function Install() {
   }
 
   return (
-    <section id={install.id} aria-labelledby="install-title" className="scroll-mt-28 bg-[#E7EEFF]">
+    <section id={install.id} aria-labelledby="install-title" className="scroll-mt-24 bg-[#E7EEFF]">
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20">
         <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#0A5CFF]">{install.eyebrow}</p>
         <h2 id="install-title" className="section-title mt-3">
@@ -356,7 +357,7 @@ function Install() {
           role="tabpanel"
           id={`cofounder-install-panel-${current.id}`}
           aria-labelledby={`cofounder-install-tab-${current.id}`}
-          className="mt-10 max-w-3xl rounded-[1.5rem] bg-white p-6 ring-1 ring-[#0B1B4A]/8 sm:p-8"
+          className="mt-10 min-w-0 max-w-3xl rounded-[1.5rem] bg-white p-6 ring-1 ring-[#0B1B4A]/8 sm:p-8"
         >
           <ol className="space-y-10">
             {current.steps.map((step, index) => (
@@ -366,7 +367,7 @@ function Install() {
                 <p className="mt-3 text-lg leading-relaxed text-[#1C2E5A]">{step.body}</p>
                 {"href" in step && step.href ? (
                   <p className="mt-3 break-all">
-                    <a className={textLinkClass} href={step.href}>
+                    <a className={`${textLinkClass} max-w-full break-all`} href={step.href}>
                       {step.linkLabel}
                     </a>
                   </p>
@@ -392,7 +393,7 @@ function Models() {
     "inline-flex min-h-11 items-center rounded-full bg-white px-4 text-sm font-extrabold text-[#0A5CFF] hover:bg-[#E8F0FF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
 
   return (
-    <section id={models.id} aria-labelledby="model-title" className="scroll-mt-28 bg-white">
+    <section id={models.id} aria-labelledby="model-title" className="scroll-mt-24 bg-white">
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20">
         <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#0A5CFF]">{models.eyebrow}</p>
         <h2 id="model-title" className="section-title mt-3">
@@ -444,13 +445,15 @@ function Models() {
 
 function Faq() {
   return (
-    <section id={faq.id} aria-labelledby="faq-title" className="scroll-mt-28 bg-[#F4F0FF]">
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20">
-        <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#0A5CFF]">{faq.eyebrow}</p>
-        <h2 id="faq-title" className="section-title mt-3">
-          {faq.title}
-        </h2>
-        <div className="mt-8 max-w-3xl divide-y divide-[#0B1B4A]/10 border-y border-[#0B1B4A]/10">
+    <section id={faq.id} aria-labelledby="faq-title" className="scroll-mt-24 bg-[#F4F0FF]">
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
+        <div>
+          <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#0A5CFF]">{faq.eyebrow}</p>
+          <h2 id="faq-title" className="section-title mt-3">
+            {faq.title}
+          </h2>
+        </div>
+        <div className="divide-y divide-[#0B1B4A]/10 border-y border-[#0B1B4A]/10">
           {faq.items.map((item) => (
             <details key={item.question} className="group py-2">
               <summary className="flex min-h-12 cursor-pointer items-center text-xl font-extrabold tracking-tight focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0A5CFF]">
@@ -467,7 +470,7 @@ function Faq() {
 
 function Licence() {
   return (
-    <section id={licence.id} aria-labelledby="licence-title" className="scroll-mt-28 bg-white">
+    <section id={licence.id} aria-labelledby="licence-title" className="scroll-mt-24 bg-white">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-[1.2fr_0.8fr] lg:items-start">
         <div>
           <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#0A5CFF]">{licence.eyebrow}</p>
@@ -496,12 +499,6 @@ function Licence() {
               </a>
             </li>
           </ul>
-          <p className="mt-6 text-lg text-[#1C2E5A]">
-            {licence.contactLabel}:{" "}
-            <a className={textLinkClass} href={`mailto:${contactEmail}`}>
-              {contactEmail}
-            </a>
-          </p>
         </div>
       </div>
     </section>
@@ -510,20 +507,24 @@ function Licence() {
 
 function About() {
   return (
-    <section id={about.id} aria-labelledby="about-title" className="scroll-mt-28 bg-[#F4F0FF]">
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20">
-        <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#0A5CFF]">{about.eyebrow}</p>
-        <h2 id="about-title" className="section-title mt-3">
-          {about.title}
-        </h2>
-        <p className="mt-6 max-w-3xl text-lg leading-relaxed text-[#1C2E5A]">{about.body}</p>
-        <p className="mt-4 max-w-3xl text-lg leading-relaxed text-[#1C2E5A]">
-          {about.contact}{" "}
-          <a className={textLinkClass} href={`mailto:${contactEmail}`}>
-            {contactEmail}
-          </a>
-          .
-        </p>
+    <section id={about.id} aria-labelledby="about-title" className="scroll-mt-24 bg-[#F4F0FF]">
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-[1.2fr_0.8fr] lg:items-start">
+        <div>
+          <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#0A5CFF]">{about.eyebrow}</p>
+          <h2 id="about-title" className="section-title mt-3">
+            {about.title}
+          </h2>
+          <p className="mt-6 max-w-3xl text-lg leading-relaxed text-[#1C2E5A]">{about.body}</p>
+        </div>
+        <div className="rounded-[1.5rem] bg-white p-6 ring-1 ring-[#0B1B4A]/8 sm:p-8">
+          <p className="text-lg leading-relaxed text-[#1C2E5A]">
+            {about.contact}{" "}
+            <a className={textLinkClass} href={`mailto:${contactEmail}`}>
+              {contactEmail}
+            </a>
+            .
+          </p>
+        </div>
       </div>
     </section>
   );
