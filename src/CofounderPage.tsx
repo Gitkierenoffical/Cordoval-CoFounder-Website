@@ -387,11 +387,14 @@ function Install() {
                 <h3 className="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">{step.title}</h3>
                 <p className="mt-3 text-lg leading-relaxed text-[#1C2E5A]">{step.body}</p>
                 {"href" in step && step.href ? (
-                  <p className="mt-3 break-all">
-                    <a className={`${textLinkClass} max-w-full`} href={step.href}>
-                      <FileName file={step.linkLabel} />
+                  <div className="mt-3">
+                    <a className={textLinkClass} href={step.href}>
+                      Download this file
                     </a>
-                  </p>
+                    <p className="mt-1 font-mono text-xs leading-relaxed text-[#1C2E5A] sm:text-sm">
+                      <FileName file={step.linkLabel} />
+                    </p>
+                  </div>
                 ) : null}
                 {"commands" in step
                   ? step.commands.map((command) => (
