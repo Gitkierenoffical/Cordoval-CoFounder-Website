@@ -16,8 +16,11 @@ export function CommandLine({ command, note }: { command: string; note?: string 
   return (
     <div className="mt-3 min-w-0">
       {note ? <p className="mb-2 text-sm leading-relaxed text-[#1C2E5A]">{note}</p> : null}
-      <pre className="max-w-full overflow-x-auto rounded-xl bg-[#07111F] px-4 py-3 font-mono text-sm leading-6 text-[#E7EEFF]">
-        <code>{command}</code>
+      <pre
+        tabIndex={0}
+        className="max-w-full overflow-x-auto rounded-xl bg-[#07111F] px-4 py-3 font-mono text-[0.8rem] leading-6 text-[#E7EEFF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A5CFF] sm:text-sm"
+      >
+        <code className="whitespace-pre">{command}</code>
       </pre>
       <button
         type="button"
